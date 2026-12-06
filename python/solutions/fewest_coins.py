@@ -12,4 +12,4 @@ def fewest_coins(coins, total):
 
     return overall_min
 
-print(fewest_coins((5,10,15), 40))
+print(fewest_coins((1,5,6,9), 11))

@@ -1,71 +1,84 @@
+from functools import lru_cache
 from typing import List
 
 def knapsack_01(n: int, capacity: int, weights: List[int], values: List[int]) -> int:
-    """
-    Given a bag with a capacity and a list of items with weights and values,
-    return the maximum value that can be carried by the bag. There is only
-    one copy of each item.
-    
-    Args:
-        n: Number of items available
-        capacity: Maximum weight capacity of the knapsack
-        weights: List of item weights
-        values: List of item values
-        
-    Returns:
-        Maximum value that can be achieved within the weight capacity
-    """
-    if n <= 0:
-        # If we have no items, there's nothing to take
-        return 0
-    elif capacity <= 0:
-        # If we have no capacity, we can't take anything
-        return 0
-    elif weights[n - 1] > capacity:
-        # If the item weighs more than our capacity, we can't take it
-        # It's as if that item wasn't included to begin with
-        return knapsack_01(n - 1, capacity, weights, values)
-    else:
-        # We now have a choice whether to take the item or not
-        # If we take then our total value is the value of the item,
-        # plus the value in a world where that item didn't exist but we had less capacity
-        value_if_we_take = values[n - 1] + knapsack_01(n - 1, capacity - weights[n - 1], weights, values)
-        value_if_we_skip = knapsack_01(n - 1, capacity, weights, values)
-        
-        # Return the maximum value between taking or skipping the current item
-        return max(value_if_we_take, value_if_we_skip)
+    """Best value using the first n items with capacity space in the bag."""
+
+    @lru_cache(maxsize=None)
+    def best_value(i, room):
+        if i <= 0:
+            return 0
+        elif room <= 0:
+            return 0
+        elif weights[i - 1] > room:
+            return best_value(i - 1, room)
+        else:
+            value_if_we_take = values[i - 1] + best_value(i - 1, room - weights[i - 1])
+            value_if_we_skip = best_value(i - 1, room)
+            return max(value_if_we_take, value_if_we_skip)
+
+    return best_value(n, capacity)
+
 
 def knapsack_01_bottom_up(n: int, capacity: int, weights: List[int], values: List[int]) -> int:
-    """
-    Bottom-up dynamic programming solution for the 0/1 knapsack problem.
-    
-    Args:
-        n: Number of items available
-        capacity: Maximum weight capacity of the knapsack
-        weights: List of item weights
-        values: List of item values
-        
-    Returns:
-        Maximum value that can be achieved within the weight capacity
-    """
-    # Create a 2D array to store results for all subproblems
-    results = [[0] * (capacity + 1) for _ in range(n + 1)]
-    
-    # Build table results[][] in bottom-up manner
+    # best_value[i][room] = most value we can carry using the first i items with room space.
+    best_value = [[0] * (capacity + 1) for _ in range(n + 1)]
+
     for i in range(n + 1):
-        for w in range(capacity + 1):
+        for room in range(capacity + 1):
             if i <= 0:
-                results[i][w] = 0
-            elif w <= 0:
-                results[i][w] = 0
-            elif weights[i - 1] > w:
-                results[i][w] = results[i - 1][w]
+                best_value[i][room] = 0
+            elif room <= 0:
+                best_value[i][room] = 0
+            elif weights[i - 1] > room:
+                best_value[i][room] = best_value[i - 1][room]
             else:
-                value_if_we_take = values[i - 1] + results[i - 1][w - weights[i - 1]]
-                value_if_we_skip = results[i - 1][w]
-                results[i][w] = max(value_if_we_take, value_if_we_skip)
+                value_if_we_take = values[i - 1] + best_value[i - 1][room - weights[i - 1]]
+                value_if_we_skip = best_value[i - 1][room]
+                best_value[i][room] = max(value_if_we_take, value_if_we_skip)
     
-    return results[n][capacity]
+    return best_value[n][capacity]
+
+
+def knapsack_01_opt(n, capacity, weights, values):
+    """Update capacities from largest to smallest so each item is taken at most once."""
+    if n <= 0 or capacity <= 0:
+        return 0
+
+    # best_value[room] = most value we can carry with this much room after considering these items.
+    def values_with_items(items):
+        if items == 0:
+            return [0] * (capacity + 1)
+
+        best_value = values_with_items(items - 1)
+        weight = weights[items - 1]
+        for room in range(capacity, max(1, weight) - 1, -1):
+            value_if_we_take = values[items - 1] + best_value[room - weight]
+            value_if_we_skip = best_value[room]
+            best_value[room] = max(value_if_we_take, value_if_we_skip)
+        return best_value
+
+    best_value = values_with_items(n)
+    return best_value[capacity]
+
+
+def knapsack_01_opt_bottom_up(n, capacity, weights, values):
+    """Update capacities from largest to smallest so each item is taken at most once."""
+    if n <= 0 or capacity <= 0:
+        return 0
+
+    # best_value[room] = most value we can carry with this much room after considering these items.
+    for items in range(n + 1):
+        if items == 0:
+            best_value = [0] * (capacity + 1)
+        else:
+            weight = weights[items - 1]
+            for room in range(capacity, max(1, weight) - 1, -1):
+                value_if_we_take = values[items - 1] + best_value[room - weight]
+                value_if_we_skip = best_value[room]
+                best_value[room] = max(value_if_we_take, value_if_we_skip)
+    return best_value[capacity]
+
 
 if __name__ == "__main__":
     # Run some sanity checks
@@ -77,3 +90,7 @@ if __name__ == "__main__":
     print("Running sanity checks:")
     print(f"Recursive solution: {knapsack_01(n, capacity, weights, values)}")
     print(f"Bottom-up solution: {knapsack_01_bottom_up(n, capacity, weights, values)}")
+
+    for solve in (knapsack_01_opt, knapsack_01_opt_bottom_up):
+        assert solve(n, capacity, weights, values) == 300
+        assert solve(1, 4, [2], [7]) == 7

@@ -1,36 +1,72 @@
-def longest_increasing_subsequence_ref(array, i = None):
-    if i is None:
-        i = len(array)
+from bisect import bisect_left
+from functools import lru_cache
 
-    if i == 0:
-        return 0
-
-    max_ending_here = 1
-
-    for j in range(1, i):
-        lis_ending_here = longest_increasing_subsequence_ref(array, j)
-
-        if (array[i - 1] > array[j - 1]):
-            max_ending_here = max(max_ending_here, 1 + lis_ending_here)
-
-    return max_ending_here
 
 def longest_increasing_subsequence(array):
-    lengths = [1] * (len(array) + 1)
+    n = len(array)
+    # Every prefix comes from the same array, so its length identifies it.
+    lengths_by_prefix = {}
 
-    for i in range(0, len(array) + 1):
+    def ending_at(prefix):
+        i = len(prefix)
         if i == 0:
-            lengths[i] = 0
+            return 0
+        if i in lengths_by_prefix:
+            return lengths_by_prefix[i]
+
+        predecessor_lengths = (
+            ending_at(prefix[:j])
+            for j in range(1, i)
+            if prefix[j - 1] < prefix[i - 1]
+        )
+        lengths_by_prefix[i] = 1 + max(predecessor_lengths, default=0)
+        return lengths_by_prefix[i]
+
+    return max(ending_at(array[:i]) for i in range(n + 1))
+
+
+def longest_increasing_subsequence_ref(array, i=None):
+    """Return the LIS length in the first i items of the original array."""
+    n = len(array) if i is None else i
+
+    @lru_cache(maxsize=None)
+    def ending_at(i):
+        if i == 0:
+            return 0
+
+        predecessor_lengths = (
+            ending_at(j)
+            for j in range(1, i)
+            if array[j - 1] < array[i - 1]
+        )
+        return 1 + max(predecessor_lengths, default=0)
+
+    return max(ending_at(i) for i in range(n + 1))
+
+
+def longest_increasing_subsequence_bottom_up(arr):
+    n = len(arr)
+    ending_at = [0] * (n + 1)
+
+    for i in range(n + 1):
+        if i == 0:
+            ending_at[i] = 0
             continue
 
-        for j in range(1, i):
-            if (array[i - 1] > array[j - 1]):
-                lengths[i] = max(lengths[i], 1 + lengths[j])
+        predecessor_lengths = (
+            ending_at[j]
+            for j in range(1, i)
+            if arr[j - 1] < arr[i - 1]
+        )
+        ending_at[i] = 1 + max(predecessor_lengths, default=0)
 
-    return max(lengths)
+    return max(ending_at)
+
 
 def lis(arr):
-    if len(arr) == 0:
+    """Alternative take-or-skip recurrence on the last value."""
+    n = len(arr)
+    if n == 0:
         return 0
 
     # Either the last element is part of the longest increasing
@@ -51,26 +87,43 @@ def lis(arr):
     )
 
 
-def longest_increasing_subsequence_bottom_up(arr):
-    """
-    Find the length of the longest increasing subsequence in the given array using bottom-up dynamic programming.
-
-    :param arr: Input array
-    :return: Length of the longest increasing subsequence
-    """
+def longest_increasing_subsequence_opt(arr):
+    """tails[k - 1] is the smallest last value seen for an increasing subsequence of length k."""
     n = len(arr)
 
-    if n == 0:
-        return 0
+    def tails_for_prefix(length):
+        if length == 0:
+            return []
 
-    lengths = [1] * n
+        tails = tails_for_prefix(length - 1)
+        value = arr[length - 1]
+        slot = bisect_left(tails, value)
+        if slot == len(tails):
+            tails.append(value)  # Extend the longest length.
+        else:
+            tails[slot] = value  # Keep the smallest tail for this length.
+        return tails
 
-    for i in range(1, n):
-        for j in range(0, i):
-            if arr[i] > arr[j]:
-                lengths[i] = max(lengths[i], 1 + lengths[j])
+    return len(tails_for_prefix(n))
 
-    return max(lengths)
+
+def longest_increasing_subsequence_opt_bottom_up(arr):
+    """tails[k - 1] is the smallest last value seen for an increasing subsequence of length k."""
+    n = len(arr)
+
+    for length in range(n + 1):
+        if length == 0:
+            tails = []
+            continue
+
+        value = arr[length - 1]
+        slot = bisect_left(tails, value)
+        if slot == len(tails):
+            tails.append(value)  # Extend the longest length.
+        else:
+            tails[slot] = value  # Keep the smallest tail for this length.
+    return len(tails)
+
 
 if __name__ == "__main__":
     print("Running sanity checks...")
@@ -98,3 +151,11 @@ if __name__ == "__main__":
     print(longest_increasing_subsequence_ref([4, 3, 2, 1]) == 1)
     print(longest_increasing_subsequence_ref([1, 4, 2, 3, 7, 5]) == 4)
     print(longest_increasing_subsequence_ref([]) == 0)
+
+    for solve in (longest_increasing_subsequence_opt, longest_increasing_subsequence_opt_bottom_up):
+        assert solve([1, 2, 3, 0]) == 3
+        assert solve([2, 2, 2]) == 1
+        assert solve([]) == 0
+
+    assert longest_increasing_subsequence_ref([1, 2, 3, 0]) == 3
+    assert longest_increasing_subsequence_ref([1, 2, 3, 0], i=2) == 2

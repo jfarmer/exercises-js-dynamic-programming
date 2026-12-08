@@ -10,12 +10,16 @@ longest_common_subsequence(
 ) # => returns 4 because ['B', 'C', 'E', 'A'] is the LCS
 """
 
-def longest_common_subsequence(left, right):
-    if len(left) == 0 or len(right) == 0:
-        return 0
+from functools import lru_cache
 
+
+def longest_common_subsequence(left, right):
     n = len(left)
     m = len(right)
+
+    if n == 0 or m == 0:
+        return 0
+
 
     # Of course we can write `left[-1]` to get the last element,
     # but we'll use `n` and `m` to parallel the other implementations.
@@ -32,50 +36,94 @@ def longest_common_subsequence(left, right):
         )
 
 def longest_common_subsequence_ref(left, right, n=None, m=None):
-    # Other languages allow a dynamic default value, e.g., n = len(left)
     if n is None:
         n = len(left)
     if m is None:
         m = len(right)
 
-    if n == 0 or m == 0:
-        return 0
+    @lru_cache(maxsize=None)
+    def lcs(i, j):
+        if i == 0 or j == 0:
+            return 0
+        if left[i - 1] == right[j - 1]:
+            return 1 + lcs(i - 1, j - 1)
+        return max(lcs(i, j - 1), lcs(i - 1, j))
 
-    last_left = left[n - 1]
-    last_right = right[m - 1]
+    return lcs(n, m)
 
-    if last_left == last_right:
-        return 1 + longest_common_subsequence_ref(left, right, n - 1, m - 1)
-    else:
-        return max(
-            longest_common_subsequence_ref(left, right, n, m - 1),
-            longest_common_subsequence_ref(left, right, n - 1, m)
-        )
 
 def longest_common_subsequence_bottom_up(left, right):
-    # Create an (n+1)-by-(m+1) array. The +1 is there because we
-    # paramaterize over the length of the subsequences, i.e.,
-    # LCS[0][0] corresponds to the empty subsequence
-    LCS = [[None for _ in range(len(right) + 1)] for _ in range(len(left) + 1)]
+    n = len(left)
+    m = len(right)
 
-    for n in range(len(left) + 1):
-        for m in range(len(right) + 1):
-            if n == 0 or m == 0:
-                LCS[n][m] = 0
+    # lcs[i][j] = best common length for left[:i] and right[:j].
+    lcs = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        for j in range(m + 1):
+            if i == 0 or j == 0:
+                lcs[i][j] = 0
                 continue
+            if left[i - 1] == right[j - 1]:
+                lcs[i][j] = 1 + lcs[i - 1][j - 1]
+                continue
+            lcs[i][j] = max(lcs[i][j - 1], lcs[i - 1][j])
 
-            last_left = left[n - 1]
-            last_right = right[m - 1]
+    return lcs[n][m]
 
-            if last_left == last_right:
-                LCS[n][m] = 1 + LCS[n - 1][m - 1]
+
+def longest_common_subsequence_opt(left, right):
+    """Carry one row of subsequence lengths along the shorter input."""
+    n = len(left)
+    m = len(right)
+
+    if m > n:
+        left, right = right, left
+        n, m = m, n
+
+    # row[j] = LCS length of left[:length] and right[:j].
+    def common_lengths(length):
+        if length == 0:
+            return [0] * (m + 1)
+
+        row = common_lengths(length - 1)
+        diagonal = 0
+        for column, right_value in enumerate(right, 1):
+            above = row[column]
+            if left[length - 1] == right_value:
+                row[column] = diagonal + 1
             else:
-                LCS[n][m] = max(
-                    LCS[n][m - 1],
-                    LCS[n - 1][m]
-                )
+                row[column] = max(above, row[column - 1])
+            diagonal = above
+        return row
 
-    return LCS[len(left)][len(right)]
+    row = common_lengths(n)
+    return row[-1]
+
+
+def longest_common_subsequence_opt_bottom_up(left, right):
+    """Carry one row of subsequence lengths along the shorter input."""
+    n = len(left)
+    m = len(right)
+
+    if m > n:
+        left, right = right, left
+        n, m = m, n
+
+    # row[j] = LCS length of left[:length] and right[:j].
+    for length in range(n + 1):
+        if length == 0:
+            row = [0] * (m + 1)
+        else:
+            diagonal = 0
+            for column, right_value in enumerate(right, 1):
+                above = row[column]
+                if left[length - 1] == right_value:
+                    row[column] = diagonal + 1
+                else:
+                    row[column] = max(above, row[column - 1])
+                diagonal = above
+    return row[-1]
+
 
 if __name__ == "__main__":
     print('Running sanity checks:')
@@ -87,5 +135,9 @@ if __name__ == "__main__":
     assert longest_common_subsequence(test_left, test_right) == 4
     assert longest_common_subsequence_ref(test_left, test_right) == 4
     assert longest_common_subsequence_bottom_up(test_left, test_right) == 4
+
+    for solve in (longest_common_subsequence_opt, longest_common_subsequence_opt_bottom_up):
+        assert solve(test_left, test_right) == 4
+        assert solve([], test_right) == 0
 
     print("All sanity checks passed!")

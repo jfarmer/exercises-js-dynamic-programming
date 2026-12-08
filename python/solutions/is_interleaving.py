@@ -3,6 +3,8 @@ from functools import lru_cache
 
 def is_interleaving(s1, s2, s3):
     """Can the two source prefixes supply the target's last character?"""
+    # Time complexity: O(nm(n + m)) because each prefix pair can copy slices of lengths up to n and m.
+    # Space complexity: O((n + m)²) for live prefix slices and memoized answers.
     n = len(s1)
     m = len(s2)
     target_length = len(s3)
@@ -32,6 +34,8 @@ def is_interleaving(s1, s2, s3):
 
 def is_interleaving_ref(s1, s2, s3):
     """Can s1 and s2 form s3 while preserving the order within each string?"""
+    # Time complexity: O(nm) for constant work per pair of prefix lengths.
+    # Space complexity: O(nm) for one answer per pair of prefix lengths.
     n = len(s1)
     m = len(s2)
     target_length = len(s3)
@@ -55,6 +59,8 @@ def is_interleaving_ref(s1, s2, s3):
 
 def is_interleaving_bottom_up(s1, s2, s3):
     """Can s1 and s2 form s3 while preserving the order within each string?"""
+    # Time complexity: O(nm) for constant work per pair of prefix lengths.
+    # Space complexity: O(nm) for one answer per pair of prefix lengths.
     n = len(s1)
     m = len(s2)
     target_length = len(s3)
@@ -79,6 +85,8 @@ def is_interleaving_bottom_up(s1, s2, s3):
 
 def is_interleaving_opt(s1, s2, s3):
     """Track reachable prefixes in one row along the shorter string."""
+    # Time complexity: O(nm) for constant work per pair of prefix lengths.
+    # Space complexity: O(n + m) for one row and the recursive call stack.
     n = len(s1)
     m = len(s2)
     target_length = len(s3)
@@ -113,6 +121,8 @@ def is_interleaving_opt(s1, s2, s3):
 
 def is_interleaving_opt_bottom_up(s1, s2, s3):
     """Track reachable prefixes in one row along the shorter string."""
+    # Time complexity: O(nm) for constant work per pair of prefix lengths.
+    # Space complexity: O(min(n, m)) for one row along the shorter input.
     n = len(s1)
     m = len(s2)
     target_length = len(s3)

@@ -14,6 +14,8 @@ from functools import lru_cache
 
 
 def longest_common_subsequence(left, right):
+    # Time complexity: O(2^(n + m)) for uncached recursion on inputs of lengths n and m.
+    # Space complexity: O((n + m)²) for prefix slices held along one recursive path.
     n = len(left)
     m = len(right)
 
@@ -36,6 +38,8 @@ def longest_common_subsequence(left, right):
         )
 
 def longest_common_subsequence_ref(left, right, n=None, m=None):
+    # Time complexity: O(nm) for constant work per pair of prefix lengths.
+    # Space complexity: O(nm) for one answer per pair of prefix lengths.
     if n is None:
         n = len(left)
     if m is None:
@@ -53,6 +57,8 @@ def longest_common_subsequence_ref(left, right, n=None, m=None):
 
 
 def longest_common_subsequence_bottom_up(left, right):
+    # Time complexity: O(nm) for constant work per pair of prefix lengths.
+    # Space complexity: O(nm) for one answer per pair of prefix lengths.
     n = len(left)
     m = len(right)
 
@@ -73,6 +79,8 @@ def longest_common_subsequence_bottom_up(left, right):
 
 def longest_common_subsequence_opt(left, right):
     """Carry one row of subsequence lengths along the shorter input."""
+    # Time complexity: O(nm) for constant work per pair of prefix lengths.
+    # Space complexity: O(n + m) for one row and the recursive call stack.
     n = len(left)
     m = len(right)
 
@@ -102,6 +110,8 @@ def longest_common_subsequence_opt(left, right):
 
 def longest_common_subsequence_opt_bottom_up(left, right):
     """Carry one row of subsequence lengths along the shorter input."""
+    # Time complexity: O(nm) for constant work per pair of prefix lengths.
+    # Space complexity: O(min(n, m)) for one row along the shorter input.
     n = len(left)
     m = len(right)
 

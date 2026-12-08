@@ -3,6 +3,8 @@ from functools import lru_cache
 
 def word_break(s, word_dict):
     """Can the entire string be split into dictionary words?"""
+    # Time complexity: O(D + n³) for dictionary setup and slicing and hashing at O(n²) splits (D = dictionary characters plus entries).
+    # Space complexity: O(n + d) for prefix answers and d dictionary entries.
     n = len(s)
 
     words = set(word_dict)
@@ -21,6 +23,8 @@ def word_break(s, word_dict):
 
 def word_break_bottom_up(s, word_dict):
     """Can the entire string be split into dictionary words?"""
+    # Time complexity: O(D + n³) for dictionary setup and slicing and hashing at O(n²) splits (D = dictionary characters plus entries).
+    # Space complexity: O(n + d) for prefix answers and d dictionary entries.
     n = len(s)
 
     words = set(word_dict)
@@ -39,6 +43,8 @@ def word_break_bottom_up(s, word_dict):
 
 def word_break_opt(s, word_dict):
     """Try only splits that leave a dictionary word at the end of the prefix."""
+    # Time complexity: O(nD) for dictionary suffix checks at n endpoints (D = dictionary characters plus entries).
+    # Space complexity: O(n + d) for prefix answers and d dictionary entries.
     n = len(s)
 
     word_lengths = [(word, len(word)) for word in word_dict if word]
@@ -57,6 +63,8 @@ def word_break_opt(s, word_dict):
 
 def word_break_opt_bottom_up(s, word_dict):
     """Try only splits that leave a dictionary word at the end of the prefix."""
+    # Time complexity: O(nD) for dictionary suffix checks at n endpoints (D = dictionary characters plus entries).
+    # Space complexity: O(n + d) for prefix answers and d dictionary entries.
     n = len(s)
 
     word_lengths = [(word, len(word)) for word in word_dict if word]

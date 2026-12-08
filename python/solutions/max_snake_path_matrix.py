@@ -3,6 +3,8 @@ from functools import lru_cache
 
 def max_snake_path_matrix(matrix):
     """Maximize a nonempty path sum, moving right or down between values at most one apart."""
+    # Time complexity: O(rows × columns) for constant work per cell.
+    # Space complexity: O(rows × columns) for one answer per cell.
     if not matrix or not matrix[0]:
         return 0
     rows = len(matrix)
@@ -26,6 +28,8 @@ def max_snake_path_matrix(matrix):
 
 def max_snake_path_matrix_bottom_up(matrix):
     """Maximize a nonempty path sum, moving right or down between values at most one apart."""
+    # Time complexity: O(rows × columns) for constant work per cell.
+    # Space complexity: O(rows × columns) for one answer per cell.
     if not matrix or not matrix[0]:
         return 0
     rows = len(matrix)

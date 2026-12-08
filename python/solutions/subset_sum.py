@@ -1,5 +1,7 @@
 def subset_sum(arr, target_sum):
     """Can a subset of these integers add up to target_sum?"""
+    # Time complexity: O(2^n) expected time because each item can double the set of sums.
+    # Space complexity: O(2^n) sums when every subset has a distinct sum.
     n = len(arr)
 
     # possible_sums(count) = all totals we can make using the first count numbers.
@@ -16,6 +18,8 @@ def subset_sum(arr, target_sum):
 
 def subset_sum_bottom_up(arr, target_sum):
     """Can a subset of these integers add up to target_sum?"""
+    # Time complexity: O(2^n) expected time because each item can double the set of sums.
+    # Space complexity: O(2^n) sums when every subset has a distinct sum.
     n = len(arr)
 
     # possible_sums[count] = all totals we can make using the first count numbers.
@@ -34,6 +38,8 @@ def subset_sum_bottom_up(arr, target_sum):
 
 def subset_sum_opt(arr, target_sum):
     """Meet in the middle by matching complementary sums from the two halves."""
+    # Time complexity: O(2^⌈n/2⌉) expected time to enumerate and match subset sums of each half.
+    # Space complexity: O(2^⌈n/2⌉) sums when all subset sums within each half are distinct.
     n = len(arr)
 
     def half_sums(start, end):
@@ -52,6 +58,8 @@ def subset_sum_opt(arr, target_sum):
 
 def subset_sum_opt_bottom_up(arr, target_sum):
     """Meet in the middle by matching complementary sums from the two halves."""
+    # Time complexity: O(2^⌈n/2⌉) expected time to enumerate and match subset sums of each half.
+    # Space complexity: O(2^⌈n/2⌉) sums when all subset sums within each half are distinct.
     n = len(arr)
 
     def half_sums(start, end):

@@ -3,6 +3,8 @@ from functools import lru_cache
 
 def longest_common_subarray(arr1, arr2):
     """Return the length of the longest contiguous run shared by both arrays."""
+    # Time complexity: O(nm) because each pair of positions takes constant work.
+    # Space complexity: O(nm) for one matching length per pair of positions.
     n = len(arr1)
     m = len(arr2)
 
@@ -23,6 +25,8 @@ def longest_common_subarray(arr1, arr2):
 
 def longest_common_subarray_bottom_up(arr1, arr2):
     """Return the length of the longest contiguous run shared by both arrays."""
+    # Time complexity: O(nm) because each pair of positions takes constant work.
+    # Space complexity: O(nm) for one matching length per pair of positions.
     n = len(arr1)
     m = len(arr2)
 
@@ -53,6 +57,8 @@ def _diagonal_starts(rows, columns):
 
 def longest_common_subarray_opt(arr1, arr2):
     """Find the longest uninterrupted run of equal values along any diagonal."""
+    # Time complexity: O(nm) because each pair of positions takes constant work.
+    # Space complexity: O(min(n, m)) for recursive calls along one diagonal.
     n = len(arr1)
     m = len(arr2)
 
@@ -69,6 +75,8 @@ def longest_common_subarray_opt(arr1, arr2):
 
 def longest_common_subarray_opt_bottom_up(arr1, arr2):
     """Find the longest uninterrupted run of equal values along any diagonal."""
+    # Time complexity: O(nm) because each pair of positions takes constant work.
+    # Space complexity: O(1) for the current run and the longest run.
     n = len(arr1)
     m = len(arr2)
 

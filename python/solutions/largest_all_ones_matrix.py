@@ -3,6 +3,8 @@ from functools import lru_cache
 
 def largest_all_ones_matrix(matrix):
     """Return the side length of the largest square made entirely of ones."""
+    # Time complexity: O(rows × columns) for constant work per cell.
+    # Space complexity: O(rows × columns) for one answer per cell.
     if not matrix or not matrix[0]:
         return 0
     rows = len(matrix)
@@ -26,6 +28,8 @@ def largest_all_ones_matrix(matrix):
 
 def largest_all_ones_matrix_bottom_up(matrix):
     """Return the side length of the largest square made entirely of ones."""
+    # Time complexity: O(rows × columns) for constant work per cell.
+    # Space complexity: O(rows × columns) for one answer per cell.
     if not matrix or not matrix[0]:
         return 0
     rows = len(matrix)

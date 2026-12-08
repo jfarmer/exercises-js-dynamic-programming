@@ -3,6 +3,8 @@ from functools import lru_cache
 
 def min_cost_matrix_path(matrix):
     """Return the cheapest right-and-down path from the first cell to the last."""
+    # Time complexity: O(rows × columns) for constant work per cell.
+    # Space complexity: O(rows × columns) for one answer per cell.
     if not matrix or not matrix[0]:
         return 0
     rows = len(matrix)
@@ -28,6 +30,8 @@ def min_cost_matrix_path(matrix):
 
 def min_cost_matrix_path_bottom_up(matrix):
     """Return the cheapest right-and-down path from the first cell to the last."""
+    # Time complexity: O(rows × columns) for constant work per cell.
+    # Space complexity: O(rows × columns) for one answer per cell.
     if not matrix or not matrix[0]:
         return 0
     rows = len(matrix)
@@ -54,6 +58,8 @@ def min_cost_matrix_path_bottom_up(matrix):
 
 def min_cost_matrix_path_opt(matrix):
     """Keep one row of path costs along the shorter dimension."""
+    # Time complexity: O(rows × columns) for constant work per cell.
+    # Space complexity: O(rows + columns) for the call stack and one row of costs.
     if not matrix or not matrix[0]:
         return 0
     rows = len(matrix)
@@ -79,6 +85,8 @@ def min_cost_matrix_path_opt(matrix):
 
 def min_cost_matrix_path_opt_bottom_up(matrix):
     """Keep one row of path costs along the shorter dimension."""
+    # Time complexity: O(rows × columns) for constant work per cell.
+    # Space complexity: O(columns) for one row of costs.
     if not matrix or not matrix[0]:
         return 0
     rows = len(matrix)

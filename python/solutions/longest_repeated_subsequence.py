@@ -3,6 +3,8 @@ from functools import lru_cache
 
 def longest_repeated_subsequence(s):
     """Return the longest common subsequence of s with itself using distinct matching positions."""
+    # Time complexity: O(n²) for constant work per pair of positions in the string.
+    # Space complexity: O(n²) for one answer per pair of positions.
     n = len(s)
 
     # longest(left, right) = LCS length of s[:left] and s[:right] with distinct indices in each match.
@@ -22,6 +24,8 @@ def longest_repeated_subsequence(s):
 
 def longest_repeated_subsequence_bottom_up(s):
     """Return the longest common subsequence of s with itself using distinct matching positions."""
+    # Time complexity: O(n²) for constant work per pair of positions in the string.
+    # Space complexity: O(n²) for one answer per pair of positions.
     n = len(s)
 
     # longest[left][right] = LCS length of s[:left] and s[:right] with distinct indices in each match.
@@ -43,6 +47,8 @@ def longest_repeated_subsequence_bottom_up(s):
 
 def longest_repeated_subsequence_opt(s):
     """Carry one row of matching lengths, excluding matches at identical positions."""
+    # Time complexity: O(n²) for constant work per pair of positions in the string.
+    # Space complexity: O(n) for one row and the recursive call stack.
     n = len(s)
 
     left = right = s
@@ -69,6 +75,8 @@ def longest_repeated_subsequence_opt(s):
 
 def longest_repeated_subsequence_opt_bottom_up(s):
     """Carry one row of matching lengths, excluding matches at identical positions."""
+    # Time complexity: O(n²) for constant work per pair of positions in the string.
+    # Space complexity: O(n) for one row.
     n = len(s)
 
     left = right = s

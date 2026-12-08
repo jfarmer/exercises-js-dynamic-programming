@@ -3,6 +3,8 @@ from functools import lru_cache
 
 def paint_fence(n, k):
     """Count colorings in which at most two consecutive posts share a color."""
+    # Time complexity: O(n) arithmetic operations for n posts.
+    # Space complexity: O(n) counts for the prefix lengths.
 
     # colorings(posts) = valid ways to paint this many posts.
     @lru_cache(maxsize=None)
@@ -23,6 +25,8 @@ def paint_fence(n, k):
 
 def paint_fence_bottom_up(n, k):
     """Count colorings in which at most two consecutive posts share a color."""
+    # Time complexity: O(n) arithmetic operations for n posts.
+    # Space complexity: O(n) counts for the prefix lengths.
     # colorings[posts] = valid ways to paint this many posts.
     colorings = [0] * (n + 1)
 
@@ -43,6 +47,8 @@ def paint_fence_bottom_up(n, k):
 
 def paint_fence_opt(n, k):
     """Group colorings by whether the last color occurs once or twice at the end."""
+    # Time complexity: O(n) arithmetic operations for n posts.
+    # Space complexity: O(n) call frames for n posts.
     if n == 0:
         return 1
 
@@ -59,6 +65,8 @@ def paint_fence_opt(n, k):
 
 def paint_fence_opt_bottom_up(n, k):
     """Group colorings by whether the last color occurs once or twice at the end."""
+    # Time complexity: O(n) arithmetic operations for n posts.
+    # Space complexity: O(1) counts for the two possible endings.
     if n == 0:
         return 1
     for posts in range(1, n + 1):

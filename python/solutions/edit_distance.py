@@ -3,6 +3,8 @@ from functools import lru_cache
 
 def edit_distance(str1, str2):
     """Compute edits on the literal source and target prefixes."""
+    # Time complexity: O(nm(n + m)) because each prefix pair can copy slices of lengths up to n and m.
+    # Space complexity: O((n + m)²) for live prefix slices and memoized answers.
     # Each pair of prefix lengths identifies one subproblem in these inputs.
     memo = {}
 
@@ -31,6 +33,8 @@ def edit_distance(str1, str2):
 
 def edit_distance_ref(str1, str2):
     """Return the fewest single-character edits that turn str1 into str2."""
+    # Time complexity: O(nm) for constant work per pair of prefix lengths.
+    # Space complexity: O(nm) for one answer per pair of prefix lengths.
     n = len(str1)
     m = len(str2)
 
@@ -54,6 +58,8 @@ def edit_distance_ref(str1, str2):
 
 def edit_distance_bottom_up(str1, str2):
     """Return the fewest single-character edits that turn str1 into str2."""
+    # Time complexity: O(nm) for constant work per pair of prefix lengths.
+    # Space complexity: O(nm) for one answer per pair of prefix lengths.
     n = len(str1)
     m = len(str2)
 
@@ -79,6 +85,8 @@ def edit_distance_bottom_up(str1, str2):
 
 def edit_distance_opt(str1, str2):
     """Carry one row of edit costs and save the old diagonal before writing."""
+    # Time complexity: O(nm) for constant work per pair of prefix lengths.
+    # Space complexity: O(n + m) for one row and the recursive call stack.
     n = len(str1)
     m = len(str2)
 
@@ -110,6 +118,8 @@ def edit_distance_opt(str1, str2):
 
 def edit_distance_opt_bottom_up(str1, str2):
     """Carry one row of edit costs and save the old diagonal before writing."""
+    # Time complexity: O(nm) for constant work per pair of prefix lengths.
+    # Space complexity: O(min(n, m)) for one row along the shorter input.
     n = len(str1)
     m = len(str2)
 

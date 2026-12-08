@@ -3,6 +3,8 @@ from functools import lru_cache
 
 def chain_matrix(dimensions):
     """Return the fewest scalar multiplications needed for the matrix chain."""
+    # Time complexity: O(n³) for up to n split points per interval of an n-matrix chain.
+    # Space complexity: O(n²) for one cost per interval.
     matrix_count = len(dimensions) - 1
     if matrix_count <= 0:
         return 0
@@ -26,6 +28,8 @@ def chain_matrix(dimensions):
 
 def chain_matrix_bottom_up(dimensions):
     """Return the fewest scalar multiplications needed for the matrix chain."""
+    # Time complexity: O(n³) for up to n split points per interval of an n-matrix chain.
+    # Space complexity: O(n²) for one cost per interval.
     matrix_count = len(dimensions) - 1
     if matrix_count <= 0:
         return 0

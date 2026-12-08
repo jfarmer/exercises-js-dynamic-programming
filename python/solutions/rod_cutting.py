@@ -3,6 +3,8 @@ from functools import lru_cache
 
 def rod_cutting(prices, n):
     """Return the best price for the whole rod. prices[i] is the price for length i + 1."""
+    # Time complexity: O(n × min(n, price_count)) because each length tries every priced piece that fits.
+    # Space complexity: O(n) for one best price per rod length.
     price_count = len(prices)
 
     # best_price(length) = most we can earn by selling the whole rod in pieces.
@@ -23,6 +25,8 @@ def rod_cutting(prices, n):
 
 def rod_cutting_bottom_up(prices, n):
     """Return the best price for the whole rod. prices[i] is the price for length i + 1."""
+    # Time complexity: O(n × min(n, price_count)) because each length tries every priced piece that fits.
+    # Space complexity: O(n) for one best price per rod length.
     price_count = len(prices)
 
     # best_price[length] = most we can earn by selling the whole rod in pieces.

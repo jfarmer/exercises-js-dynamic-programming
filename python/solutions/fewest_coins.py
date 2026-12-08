@@ -3,6 +3,8 @@ from functools import lru_cache
 
 def fewest_coins(coins, total):
     """Fewest coins summing to total, or infinity if exact change is impossible."""
+    # Time complexity: O(cT) for up to c denominations per remaining total from 0 to T.
+    # Space complexity: O(T + c) for the remaining totals and the tuple of denominations.
     coins = tuple(coins)
     if any(coin <= 0 for coin in coins):
         raise ValueError("coin denominations must be positive")
@@ -21,6 +23,8 @@ def fewest_coins(coins, total):
 
 def fewest_coins_bottom_up(coins, total):
     """Fewest coins summing to total, or infinity if exact change is impossible."""
+    # Time complexity: O(cT) for up to c denominations per remaining total from 0 to T.
+    # Space complexity: O(T + c) for the remaining totals and the tuple of denominations.
     coins = tuple(coins)
     if any(coin <= 0 for coin in coins):
         raise ValueError("coin denominations must be positive")

@@ -4,6 +4,8 @@ from itertools import pairwise
 
 def longest_alternating_subsequence(arr):
     """Find the best rising and falling lengths ending at each chosen last index."""
+    # Time complexity: O(n²) because each endpoint scans all earlier indices.
+    # Space complexity: O(n) for two lengths per endpoint.
     n = len(arr)
 
     @lru_cache(maxsize=None)
@@ -22,6 +24,8 @@ def longest_alternating_subsequence(arr):
 
 def longest_alternating_subsequence_bottom_up(arr):
     """Find the best rising and falling lengths ending at each chosen last index."""
+    # Time complexity: O(n²) because each endpoint scans all earlier indices.
+    # Space complexity: O(n) for two lengths per endpoint.
     n = len(arr)
 
     lengths_ending_at = [None] * n
@@ -40,6 +44,8 @@ def longest_alternating_subsequence_bottom_up(arr):
 
 def longest_alternating_subsequence_opt(arr):
     """Find the best rising and falling lengths anywhere in the prefix."""
+    # Time complexity: O(n) for one comparison of adjacent values per step.
+    # Space complexity: O(n) for one recursive call frame per prefix.
     n = len(arr)
 
     if n == 0:
@@ -62,6 +68,8 @@ def longest_alternating_subsequence_opt(arr):
 
 def longest_alternating_subsequence_opt_bottom_up(arr):
     """Find the best rising and falling lengths anywhere in the prefix."""
+    # Time complexity: O(n) for one comparison of adjacent values per step.
+    # Space complexity: O(1) for two running lengths.
     n = len(arr)
 
     if n == 0:

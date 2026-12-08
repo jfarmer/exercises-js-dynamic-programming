@@ -3,6 +3,8 @@ from typing import List
 
 def knapsack_01(n: int, capacity: int, weights: List[int], values: List[int]) -> int:
     """Best value using the first n items with capacity space in the bag."""
+    # Time complexity: O(nW) for n items and W units of capacity.
+    # Space complexity: O(nW) for one value per item count and capacity.
 
     @lru_cache(maxsize=None)
     def best_value(i, room):
@@ -21,6 +23,8 @@ def knapsack_01(n: int, capacity: int, weights: List[int], values: List[int]) ->
 
 
 def knapsack_01_bottom_up(n: int, capacity: int, weights: List[int], values: List[int]) -> int:
+    # Time complexity: O(nW) for n items and W units of capacity.
+    # Space complexity: O(nW) for one value per item count and capacity.
     # best_value[i][room] = most value we can carry using the first i items with room space.
     best_value = [[0] * (capacity + 1) for _ in range(n + 1)]
 
@@ -42,6 +46,8 @@ def knapsack_01_bottom_up(n: int, capacity: int, weights: List[int], values: Lis
 
 def knapsack_01_opt(n, capacity, weights, values):
     """Update capacities from largest to smallest so each item is taken at most once."""
+    # Time complexity: O(nW) for n items and W units of capacity.
+    # Space complexity: O(n + W) for n call frames and one row of capacities.
     if n <= 0 or capacity <= 0:
         return 0
 
@@ -64,6 +70,8 @@ def knapsack_01_opt(n, capacity, weights, values):
 
 def knapsack_01_opt_bottom_up(n, capacity, weights, values):
     """Update capacities from largest to smallest so each item is taken at most once."""
+    # Time complexity: O(nW) for n items and W units of capacity.
+    # Space complexity: O(W) for one row of capacities.
     if n <= 0 or capacity <= 0:
         return 0
 

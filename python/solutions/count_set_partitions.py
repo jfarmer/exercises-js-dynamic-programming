@@ -3,6 +3,8 @@ from functools import lru_cache
 
 def count_set_partitions(n):
     """Count the ways to divide n distinct elements into nonempty, unordered groups."""
+    # Time complexity: O(n²) arithmetic operations for n element counts and up to n group counts.
+    # Space complexity: O(n²) entries for the element-count and group-count pairs.
 
     # partitions(elements, groups) = ways to put this many elements into exactly this many groups.
     @lru_cache(maxsize=None)
@@ -21,6 +23,8 @@ def count_set_partitions(n):
 
 def count_set_partitions_bottom_up(n):
     """Count the ways to divide n distinct elements into nonempty, unordered groups."""
+    # Time complexity: O(n²) arithmetic operations for n element counts and up to n group counts.
+    # Space complexity: O(n²) entries for the element-count and group-count pairs.
     # partitions[elements][groups] = ways to put this many elements into exactly this many groups.
     partitions = [[0] * (n + 1) for _ in range(n + 1)]
 
@@ -40,6 +44,8 @@ def count_set_partitions_bottom_up(n):
 
 def count_set_partitions_opt(n):
     """counts[g] is the number of partitions into exactly g groups."""
+    # Time complexity: O(n²) arithmetic operations for n element counts and up to n group counts.
+    # Space complexity: O(n) entries for the current row and recursive calls.
     def counts_for(elements):
         if elements == 0:
             return [1] + [0] * n
@@ -57,6 +63,8 @@ def count_set_partitions_opt(n):
 
 def count_set_partitions_opt_bottom_up(n):
     """counts[g] is the number of partitions into exactly g groups."""
+    # Time complexity: O(n²) arithmetic operations for n element counts and up to n group counts.
+    # Space complexity: O(n) entries for the current row.
     for elements in range(n + 1):
         if elements == 0:
             counts = [1] + [0] * n

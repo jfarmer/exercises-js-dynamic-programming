@@ -3,6 +3,8 @@ from functools import lru_cache
 
 def max_sum_submatrix(matrix, k):
     """Return the largest nonempty rectangle sum at most k, or negative infinity if none exists."""
+    # Time complexity: O(rows² × columns²) for one prefix-sum calculation per candidate rectangle.
+    # Space complexity: O(rows × columns) for the prefix sums.
     rows = len(matrix)
     columns = len(matrix[0]) if rows else 0
 
@@ -21,6 +23,8 @@ def max_sum_submatrix(matrix, k):
 
 def max_sum_submatrix_bottom_up(matrix, k):
     """Return the largest nonempty rectangle sum at most k, or negative infinity if none exists."""
+    # Time complexity: O(rows² × columns²) for one prefix-sum calculation per candidate rectangle.
+    # Space complexity: O(rows × columns) for the prefix sums.
     rows = len(matrix)
     columns = len(matrix[0]) if rows else 0
     prefix_sum = [[0] * (columns + 1) for _ in range(rows + 1)]
